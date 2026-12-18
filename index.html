@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual para (No) Asaltar Fortalezas — Presentación final</title>
+<meta name="description" content="Presentación en video de la micronovela visual interactiva Manual para (No) Asaltar Fortalezas (prototipo en Ren'Py).">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Iconos SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.9M21.2 20a6.2 6.2 0 0 0-4.1-5.7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6h11.5M8.5 12h11.5M8.5 18h11.5"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h3.6L13 18.5v-13L7.6 10z"/><path d="M16.2 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.3-4.3M11 8.5v5M8.5 11h5"/></symbol>
+  <symbol id="i-lr" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></symbol>
+</svg>
+
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<header class="topbar" id="topbar">
+  <div class="brand"><span class="brand-x">✕</span> Manual para (No) Asaltar Fortalezas</div>
+  <nav class="tools" aria-label="Controles de la presentación">
+    <button type="button" class="tool-btn" id="btn-overview" aria-label="Ver índice de diapositivas" title="Índice (O)">
+      <svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><span>Índice</span>
+    </button>
+    <button type="button" class="tool-btn" id="btn-notes" aria-label="Mostrar u ocultar notas del orador" aria-pressed="false" title="Notas del orador (N)">
+      <svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg><span>Notas</span>
+    </button>
+    <button type="button" class="tool-btn" id="btn-full" aria-label="Activar o salir de pantalla completa" aria-pressed="false" title="Pantalla completa (F)">
+      <svg class="ico" aria-hidden="true"><use href="#i-full"/></svg><span>Pantalla completa</span>
+    </button>
+  </nav>
+</header>
+
+<main id="stage" class="stage" aria-live="polite">
+
+  <!-- 01 · PORTADA -->
+  <section class="slide slide--cover" data-title="Portada" data-kicker="Micronovela visual interactiva">
+    <div class="bg bg--ken"><img src="assets/art/bg-e01.jpg" alt="" aria-hidden="true"></div>
+    <div class="veil veil--cover"></div>
+    <div class="content cover">
+      <header class="cover-top" data-reveal style="--d:0">
+        <span class="cover-tag"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg> Micronovela visual interactiva · Ren'Py</span>
+      </header>
+      <div class="cover-main">
+        <h1 class="cover-title" data-reveal style="--d:1">Manual para <em>(No)</em><br>Asaltar Fortalezas</h1>
+        <p class="cover-sub" data-reveal style="--d:2">Una fantasía medieval que no se toma en serio… hasta que tomás la decisión equivocada.</p>
+        <div class="cover-people" data-reveal style="--d:3">
+          <span class="cover-people-label">Presentan</span>
+          <span class="names">
+            <span class="editable name" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nombre del integrante 1" data-save="name-1" data-placeholder="Nombre 1">Miguel Angel Castillo</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span class="editable name" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nombre del integrante 2" data-save="name-2" data-placeholder="Nombre 2">Daniel Andrade Reyes</span>
+          </span>
+        </div>
+      </div>
+      <p class="cover-foot" data-reveal style="--d:4"><span>Entrega final</span><i aria-hidden="true"></i><span>Prototipo jugable en Ren'Py</span></p>
+    </div>
+    <div class="cover-flynn" aria-hidden="true"><img src="assets/art/flynn-normal.png" alt=""></div>
+    <template class="notes-tpl">
+      <p><b>Paso 1 · Presentación (≈1 min, diapositivas 1–2).</b> Cada integrante dice su nombre al presentarse.</p>
+      <p><b>Guion:</b> «Hola, somos [nombres] y hoy vamos a presentar nuestra micronovela visual interactiva: <i>Manual para (No) Asaltar Fortalezas</i>.»</p>
+      <p><b>Antes de grabar:</b> hagan clic sobre los nombres y escriban los reales (se guardan en este navegador y se repiten en la diapositiva de cierre). Usen el guion como guía para hablar con sus propias palabras.</p>
+    </template>
+  </section>
+
+  <!-- 02 · PREMISA Y PÚBLICO -->
+  <section class="slide slide--premise" data-title="Premisa y público" data-kicker="Paso 1 · Presentación del proyecto">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="content">
+      <header class="head">
+        <span class="kicker" data-reveal style="--d:0">Paso 1 · Presentación del proyecto</span>
+        <h2 class="title" data-reveal style="--d:1">Una fantasía que exagera sus propios tropos</h2>
+      </header>
+      <div class="premise-grid">
+        <div class="premise-left">
+          <figure class="premise-art" data-reveal style="--d:2">
+            <img src="assets/art/grupo-planeando.png" alt="Flynn, Wanda y Oliver planeando el asalto sobre un mapa en la taberna">
+            <figcaption>Flynn, Wanda y Oliver planean el asalto… a su manera.</figcaption>
+          </figure>
+          <article class="card pcard" data-reveal style="--d:3">
+            <span class="pcard-tag">Premisa</span>
+            <p>Flynn, un ladrón huérfano y bastante torpe, quiere robar la bóveda del noble más rico y odiado del reino, el conde Marcus. Para lograrlo reúne a un grupo de inadaptados… y cada “plan infalible” sale como sale.</p>
+          </article>
+        </div>
+        <div class="premise-right">
+          <article class="card pcard" data-reveal style="--d:4">
+            <span class="pcard-tag">Género y tono</span>
+            <p>Fantasía medieval <strong>+ comedia</strong>: agarra tropos genéricos y los exagera al absurdo —un tanque fisicoculturista indestructible pero inmóvil en su pose, pociones impredecibles, un orco obsesionado con los explosivos—. No se toma en serio: divierte desde la sátira.</p>
+          </article>
+          <article class="card pcard" data-reveal style="--d:5">
+            <span class="pcard-tag">Público objetivo</span>
+            <p>Adolescentes y jóvenes adultos que disfrutan los videojuegos narrativos, el humor irreverente y las historias cortas con rejugabilidad.</p>
+          </article>
+          <article class="card pcard pcard--accent" data-reveal style="--d:6">
+            <span class="pcard-tag"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> Reto de UX Writing</span>
+            <p>Que los diálogos, las opciones y los estados de error mantengan un tono <strong>cómico y ágil</strong>, sin sacrificar nunca la claridad sobre qué está pasando ni qué implica elegir cada opción.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 1 · Premisa y público.</b> La premisa parte de la fantasía medieval mezclada con comedia: seguimos a Flynn, un ladrón huérfano y bastante torpe que decide robar la bóveda del conde Marcus. La historia agarra tropos genéricos y los exagera al absurdo: un tanque fisicoculturista que es indestructible pero queda inmóvil al hacer su pose, una maga con pociones impredecibles o un orco obsesionado con los explosivos. No se toma demasiado en serio: busca divertir desde la sátira y las consecuencias ridículas.</p>
+      <p><b>Público:</b> adolescentes y jóvenes adultos que disfrutan videojuegos narrativos, humor irreverente e historias cortas con rejugabilidad.</p>
+      <p><b>Reto de UX Writing:</b> lograr que los diálogos, las opciones y los estados de error o Game Over mantuvieran ese tono cómico y ágil sin sacrificar la claridad sobre qué está pasando ni qué implica cada opción.</p>
+    </template>
+  </section>
+
+  <!-- 03 · DEMO DEL PROTOTIPO -->
+  <section class="slide slide--demo" data-title="Demo del prototipo" data-kicker="Paso 2 · Demostración del prototipo">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="content">
+      <header class="head">
+        <span class="kicker" data-reveal style="--d:0">Paso 2 · Demostración del prototipo</span>
+        <h2 class="title" data-reveal style="--d:1">Una decisión, su consecuencia y el reintento</h2>
+      </header>
+      <ol class="route" data-reveal style="--d:2" aria-label="Recorrido de la demostración">
+        <li><span class="r-id">D00</span><span>¿Qué hace Flynn?</span></li>
+        <li class="r-arrow" aria-hidden="true"><svg class="ico"><use href="#i-next"/></svg></li>
+        <li><span class="r-id">D01</span><span>¿Cuál es el plan de entrada?</span></li>
+        <li class="r-arrow" aria-hidden="true"><svg class="ico"><use href="#i-next"/></svg></li>
+        <li><span class="r-id">D03_A</span><span>¿Cómo convencen a Orkenhaimer?</span></li>
+        <li class="r-arrow" aria-hidden="true"><svg class="ico"><use href="#i-next"/></svg></li>
+        <li class="r-danger"><span class="r-id">✕</span><span>Game Over</span></li>
+      </ol>
+      <div class="demo-grid">
+        <div class="demo-left">
+          <div class="demo-shots">
+            <figure class="shot" data-zoom="assets/shots/menu-d00.png" data-caption="D00 · «¿Qué hace Flynn?» — elegir «Conseguir un grupo»." data-reveal style="--d:3">
+              <div class="shot-frame">
+                <img src="assets/shots/menu-d00.png" alt="Menú de decisión D00: la pregunta ¿Qué hace Flynn? y sus opciones">
+                <span class="zoom-badge" aria-hidden="true"><svg class="ico"><use href="#i-zoom"/></svg></span>
+              </div>
+              <figcaption><b>D00</b> Pregunta inicial · «Conseguir un grupo»</figcaption>
+            </figure>
+            <figure class="shot" data-zoom="assets/shots/menu-d01.png" data-caption="D01 · «¿Cuál es el plan de entrada?» — opciones cortas que anticipan la estrategia." data-reveal style="--d:4">
+              <div class="shot-frame">
+                <img src="assets/shots/menu-d01.png" alt="Menú de decisión D01 con las opciones Ariete humano y Poción de invisibilidad">
+                <span class="zoom-badge" aria-hidden="true"><svg class="ico"><use href="#i-zoom"/></svg></span>
+              </div>
+              <figcaption><b>D01</b> «Ariete humano» o «Poción de “invisibilidad”»</figcaption>
+            </figure>
+          </div>
+          <p class="demo-callout card" data-reveal style="--d:5">
+            <span class="callout-ico" aria-hidden="true"><svg class="ico"><use href="#i-play"/></svg></span>
+            <span><b>Demo en vivo (≈2 min):</b> prototipo corriendo en Ren'Py. Texto grande y nítido; música y efectos por debajo de las voces.</span>
+          </p>
+        </div>
+        <ol class="demo-steps">
+          <li data-reveal style="--d:4"><span class="step-n">1</span><div><b>D00 · «¿Qué hace Flynn?»</b><p>El narrador plantea la situación y la pregunta encuadra la decisión. Elegimos «Conseguir un grupo».</p></div></li>
+          <li data-reveal style="--d:5"><span class="step-n">2</span><div><b>D01 · «¿Cuál es el plan de entrada?»</b><p>Etiquetas cortas que anticipan la estrategia: «Ariete humano» o «Poción de “invisibilidad”».</p></div></li>
+          <li data-reveal style="--d:6"><span class="step-n">3</span><div><b>D03_A · «Amenazar al orco»</b><p>La consecuencia es inmediata: el Game Over explica qué salió mal y ofrece recuperación clara.</p></div></li>
+          <li data-reveal style="--d:7"><span class="step-n">4</span><div><b>«Reintentar desde la última decisión»</b><p>El jugador vuelve a la elección sin repetir toda la historia desde cero.</p></div></li>
+        </ol>
+      </div>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 2 · Demostración (≈2 min).</b> Graben el prototipo corriendo en Ren'Py: el texto se tiene que leer grande y nítido, y la música/efectos no deben tapar las voces. Bajen el volumen del juego si hace falta.</p>
+      <p><b>Recorrido:</b> inicio → D00 «¿Qué hace Flynn?» → elegir «Conseguir un grupo» → reclutamiento en la taberna → D01 «¿Cuál es el plan de entrada?» (Ariete humano / Poción de «invisibilidad») → D03_A «¿Cómo convencen a Orkenhaimer?» → elegir «Amenazar al orco» → Game Over inmediato → «Reintentar desde la última decisión» y tomar otro camino.</p>
+      <p><b>Mientras navegan:</b> señalen la pregunta del narrador y las opciones. «Las etiquetas son cortas y anticipan el tipo de estrategia del grupo, manteniendo el humor. Si elegimos “Amenazar al orco”, vemos la consecuencia narrativa y visual: el Game Over explica qué salió mal y ofrece recuperación sin repetir todo desde cero.»</p>
+    </template>
+  </section>
+
+  <!-- 04 · UX WRITING · EJEMPLO 1 -->
+  <section class="slide slide--chars" data-title="UX Writing 1 · Personajes" data-kicker="Paso 3 · Decisiones de UX Writing">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="content">
+      <header class="head">
+        <span class="kicker" data-reveal style="--d:0">Paso 3 · Decisiones de UX Writing · Ejemplo 1</span>
+        <h2 class="title" data-reveal style="--d:1">Presentar a los personajes es anticipar sus consecuencias</h2>
+      </header>
+      <div class="chars-grid">
+        <article class="card char-card" data-reveal style="--d:2">
+          <div class="char-art"><img src="assets/art/flynn-normal.png" alt="Flynn, el ladrón protagonista de la historia"></div>
+          <div class="char-name-row"><h3 class="char-name">Flynn</h3><span class="char-role">El líder · ladrón</span></div>
+          <p class="char-trait">«Un ágil pero torpe ladrón», con más ambición que sentido común.</p>
+          <p class="char-impl"><b>Implica:</b> su torpeza delata cualquier plan en solitario.</p>
+        </article>
+        <article class="card char-card" data-reveal style="--d:3">
+          <div class="char-art"><img src="assets/art/oliver.png" alt="Oliver, el fisicoculturista invulnerable mientras mantiene la pose"></div>
+          <div class="char-name-row"><h3 class="char-name">Oliver</h3><span class="char-role">La fuerza bruta</span></div>
+          <p class="char-trait">«Invulnerabilidad absoluta… solo funciona mientras mantiene esa pose exacta».</p>
+          <p class="char-impl"><b>Implica:</b> inmóvil mientras dura la pose: cargarlo de «ariete humano» es imposible.</p>
+        </article>
+        <article class="card char-card" data-reveal style="--d:4">
+          <div class="char-art"><img src="assets/art/wanda-medio-cuerpo.png" alt="Wanda, la maga de las pociones impredecibles"></div>
+          <div class="char-name-row"><h3 class="char-name">Wanda</h3><span class="char-role">La alquimista</span></div>
+          <p class="char-trait">«La maga de las pociones impredecibles»: lo único más loco que su personalidad son los efectos de su alquimia.</p>
+          <p class="char-impl"><b>Implica:</b> no se puede confiar del todo en sus pociones: la de «invisibilidad» los dejó ciegos.</p>
+        </article>
+      </div>
+      <div class="chars-foot">
+        <div class="card need" data-reveal style="--d:5">
+          <span class="tag tag--gold"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> Qué necesitaba el lector</span>
+          <p>Entender <strong>cómo es cada personaje y qué implica</strong> en la historia, sin un manual aparte: cada rasgo se dice en escena y se vuelve una regla predecible.</p>
+        </div>
+        <p class="card rule chars-rule" data-reveal style="--d:6">
+          <svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span><b>En la rama en solitario no se puede ganar:</b> la torpeza de Flynn lo delata en las dos entradas — «Incursión frontal» → <em>encarcelado de inmediato</em>; «Entrada sigilosa» → se tropieza con su propio pie y <em>huye con una orden de captura</em>.</span>
+        </p>
+      </div>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 3 · Decisión 1 (la rúbrica pide dos ejemplos concretos).</b> Construcción de los tres personajes: cada rasgo se comunica en escena y anticipa una consecuencia.</p>
+      <p>«Para el UX Writing tomamos una decisión clave ya en la presentación de los personajes: el lector necesita entender cómo son Flynn, Oliver y Wanda para anticipar qué va a pasar cuando elija. Por eso, cuando se conocen en la taberna, cada uno se presenta con un rasgo claro y exagerado: Flynn es el líder, ágil pero torpe; Oliver es invulnerable, pero solo mientras mantiene una pose exacta que lo deja inmóvil; y Wanda es la maga de las pociones impredecibles. No son solo chistes: <b>cada rasgo es una regla del juego</b>. La torpeza de Flynn explica por qué en la rama en solitario no se puede ganar —si entra de frente lo encarcelan y si se cuela se tropieza con su propio pie y huye—. La pose de Oliver explica por qué el “ariete humano” termina en ridículo: no hay quien cargue semejante peso. Y la alquimia de Wanda explica por qué no conviene confiar del todo en sus pociones: la de “invisibilidad” terminó dejándolos ciegos. Así, cuando el jugador lee la opción, ya entiende qué implica.»</p>
+      <p><b>Evidencia:</b> presentación de los tres en <code>rama_equipo</code> (líneas 617–625 de <code>script.rpy</code>); torpeza de Flynn en el prólogo (líneas 402–403); rama en solitario en <code>rama_solitario</code> (<code>solo_frontal</code> y <code>solo_sigilo</code>). Señalen las tres tarjetas y la regla del pie.</p>
+      <p><b>Tip:</b> el mismo recurso de foco (quien habla se ilumina y pasa al frente; quienes escuchan se oscurecen) se nota en las capturas de la demo.</p>
+    </template>
+  </section>
+
+  <!-- 05 · UX WRITING · EJEMPLO 2 -->
+  <section class="slide slide--ux slide--gameover" data-title="UX Writing 2 · Mensajes de estado" data-kicker="Paso 3 · Decisiones de UX Writing">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="content">
+      <header class="head">
+        <span class="kicker" data-reveal style="--d:0">Paso 3 · Decisiones de UX Writing · Ejemplo 2</span>
+        <h2 class="title" data-reveal style="--d:1">Game Over: qué pasó, con qué tono y qué sigue</h2>
+      </header>
+      <div class="ux-grid">
+        <figure class="shot shot--ux" data-zoom="assets/shots/gameover.png" data-caption="Pantalla de Game Over (pantalla_final) al amenazar al orco: etiqueta de estado, título, subtítulo y dos salidas claras." data-reveal style="--d:2">
+          <div class="shot-frame">
+            <img src="assets/shots/gameover.png" alt="Pantalla de Game Over: etiqueta ✕ GAME OVER ✕, título Desintegrados por Orkenhaimer, subtítulo cómico y botones Reintentar desde la última decisión y Volver al inicio">
+            <button type="button" class="hotspot" style="--x:42%;--y:31.5%" aria-label="Punto 1: etiqueta de estado GAME OVER"><span>1</span></button>
+            <button type="button" class="hotspot" style="--x:32%;--y:40.5%" aria-label="Punto 2: título con la causa del fracaso"><span>2</span></button>
+            <button type="button" class="hotspot" style="--x:23.4%;--y:54.7%" aria-label="Punto 3: subtítulo con el tono cómico del juego"><span>3</span></button>
+            <button type="button" class="hotspot" style="--x:26%;--y:62.4%" aria-label="Punto 4: botones con verbos explícitos"><span>4</span></button>
+            <span class="zoom-badge" aria-hidden="true"><svg class="ico"><use href="#i-zoom"/></svg></span>
+          </div>
+        </figure>
+        <div class="ux-side">
+          <div class="card need" data-reveal style="--d:3">
+            <span class="tag tag--gold"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> Qué necesitaba el lector</span>
+            <p>Saber <strong>de inmediato que cerró una ruta</strong>, si pierde todo su avance y qué hace exactamente cada botón antes de hacer clic.</p>
+          </div>
+          <ol class="legend legend--tight">
+            <li data-reveal style="--d:4"><span class="lg-n">1</span><p><b>Estado inequívoco:</b> la etiqueta «✕ GAME OVER ✕» no deja dudas de que la ruta terminó.</p></li>
+            <li data-reveal style="--d:5"><span class="lg-n">2</span><p><b>Título con la causa:</b> «Desintegrados por Orkenhaimer».</p></li>
+            <li data-reveal style="--d:6"><span class="lg-n">3</span><p><b>Subtítulo con el tono del juego:</b> «Nunca amenaces a un orco maniático de los explosivos».</p></li>
+            <li data-reveal style="--d:7"><span class="lg-n">4</span><p><b>Verbos explícitos:</b> «Reintentar desde la última decisión» frente a «Volver al inicio»: se entiende adónde lleva cada botón.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 3 · Decisión 2.</b> Mensajes de estado y recuperación en los finales.</p>
+      <p>«En las rutas que terminan en fracaso, el jugador necesitaba comprender dos cosas de inmediato: que llegó a un cierre de ruta y si iba a perder todo su avance. Por eso diseñamos una pantalla de estado con una etiqueta clara (<i>✕ GAME OVER ✕</i>), un subtítulo breve que resume la consecuencia con el tono cómico del juego, y botones con verbos explícitos: <b>“Reintentar desde la última decisión”</b> frente a <b>“Volver al inicio”</b>. Así el lector sabe exactamente adónde lo lleva cada botón antes de hacer clic.»</p>
+      <p><b>Evidencia:</b> pantalla <code>pantalla_final</code> en <code>script.rpy</code>, ruta de Orkenhaimer («Amenazar al orco»).</p>
+    </template>
+  </section>
+
+  <!-- 06 · PRUEBAS CON USUARIOS -->
+  <section class="slide slide--tests" data-title="Pruebas con usuarios" data-kicker="Paso 4 · Pruebas, hallazgos y mejoras">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="content">
+      <header class="head">
+        <span class="kicker" data-reveal style="--d:0">Paso 4 · Pruebas, hallazgos y mejoras</span>
+        <h2 class="title" data-reveal style="--d:1">Probamos el prototipo con nuestro público</h2>
+      </header>
+      <div class="tests-grid">
+        <article class="card test-card" data-reveal style="--d:2">
+          <span class="tag tag--gold"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg> Qué evaluamos</span>
+          <ul class="chips-list">
+            <li>Claridad de las decisiones</li>
+            <li>Ritmo de lectura</li>
+            <li>Comprensión de los personajes</li>
+            <li>Experiencia audiovisual</li>
+          </ul>
+          <p class="test-note">En el prototipo jugable, con casos reales de uso.</p>
+        </article>
+        <article class="card test-card" data-reveal style="--d:3">
+          <span class="tag tag--gold"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg> Con quiénes</span>
+          <div class="avatars" aria-hidden="true"><span>P1</span><span>P2</span></div>
+          <p>Participantes del <strong>público objetivo</strong>, identificados de forma anonimizada como <strong>P1</strong> y <strong>P2</strong>.</p>
+          <p class="test-privacy"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> Sin nombres reales ni datos identificables.</p>
+        </article>
+        <article class="card test-card" data-reveal style="--d:4">
+          <span class="tag tag--gold"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg> Tareas realizadas</span>
+          <ol class="task-list">
+            <li><span>1</span>Iniciar la historia sin ayuda.</li>
+            <li><span>2</span>Elegir una ruta.</li>
+            <li><span>3</span>Resolver las decisiones hasta llegar a un final.</li>
+            <li><span>4</span>Probar el reintento.</li>
+          </ol>
+        </article>
+      </div>
+      <div class="teasers">
+        <button type="button" class="teaser card" data-goto="6" data-reveal style="--d:5">
+          <span class="teaser-n">Hallazgo 1</span>
+          <span class="teaser-text"><b>Volumen del efecto de explosión</b><small>Demasiado alto: tapaba el diálogo en el momento de impacto.</small></span>
+          <svg class="ico teaser-ico" aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+        <button type="button" class="teaser card" data-goto="7" data-reveal style="--d:6">
+          <span class="teaser-n">Hallazgo 2</span>
+          <span class="teaser-text"><b>Diseño de Flynn</b><small>Su primer sprite desentonaba con el resto del elenco y de las escenas.</small></span>
+          <svg class="ico teaser-ico" aria-hidden="true"><use href="#i-next"/></svg>
+        </button>
+      </div>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 4 · Pruebas (≈2½ min en total, diapositivas 6–8).</b></p>
+      <p><b>¡ANONIMIZACIÓN!</b> NUNCA digan «Juan Pablo» ni «Juan Fernando», ni escriban sus nombres reales acá ni en el video: refiéranse a <b>P1</b> y <b>P2</b>.</p>
+      <p><b>Guion:</b> «Para validar si el diseño funcionaba, realizamos pruebas con participantes de nuestro público objetivo —anonimizados como P1 y P2—. Les pedimos iniciar la novela sin ayuda, tomar decisiones clave en distintas rutas, llegar a un desenlace y usar las opciones de recuperación. A partir de sus observaciones destacamos dos hallazgos principales.»</p>
+      <p>Los botones «Hallazgo 1» y «Hallazgo 2» de abajo saltan directo a la diapositiva correspondiente.</p>
+    </template>
+  </section>
+
+  <!-- 07 · HALLAZGO 1 -->
+  <section class="slide slide--finding" data-title="Hallazgo 1 · Audio de explosión" data-kicker="Paso 4 · Hallazgo 1 de 2">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="content">
+      <header class="head">
+        <span class="kicker" data-reveal style="--d:0">Paso 4 · Hallazgo 1 de 2 · Pruebas, hallazgos y mejoras</span>
+        <h2 class="title" data-reveal style="--d:1">La explosión tapaba el diálogo</h2>
+      </header>
+      <div class="finding-grid">
+        <div class="finding-left">
+          <blockquote class="card quote-card" data-reveal style="--d:2">
+            <span class="qmark" aria-hidden="true">“</span>
+            <p>El sonido de la bomba estaba demasiado alto y sobresaltaba frente al resto del juego.</p>
+            <footer><b>P1 y P2</b> · participantes (anonimizados) · ruta de Orkenhaimer</footer>
+          </blockquote>
+          <div class="card adjust-card" data-reveal style="--d:3">
+            <span class="tag tag--gold">Ajuste</span>
+            <p>Reducir el volumen del efecto de explosión (<code>audio/explosion.wav</code>) para que mantenga el énfasis cómico sin tapar el diálogo ni resultar molesto.</p>
+          </div>
+        </div>
+        <div class="card meter-card" data-reveal style="--d:4">
+          <span class="tag tag--gold"><svg class="ico" aria-hidden="true"><use href="#i-volume"/></svg> Equilibrio del audio</span>
+          <div class="meters" aria-hidden="true">
+            <div class="meter" style="--md:0"><span class="meter-label">Antes</span><div class="meter-track"><i style="--w:92%"></i></div><b class="meter-val">demasiado fuerte</b></div>
+            <div class="meter meter--good" style="--md:1"><span class="meter-label">Después</span><div class="meter-track"><i style="--w:42%"></i></div><b class="meter-val">en equilibrio</b></div>
+            <div class="meter meter--ref" style="--md:2"><span class="meter-label">Resto del juego</span><div class="meter-track"><i style="--w:38%"></i></div><b class="meter-val">referencia</b></div>
+          </div>
+          <p class="meters-note">Esquema ilustrativo del ajuste (no son valores exactos medidos).</p>
+          <div class="status">
+            <div class="status-row"><span class="status-label">Implementación</span><span class="editable chip" contenteditable="true" spellcheck="false" role="textbox" aria-label="Estado de implementación del ajuste de audio" data-save="audio-impl" data-placeholder="[completar]">[completar]</span></div>
+            <div class="status-row"><span class="status-label">¿Se volvió a probar?</span><span class="editable chip" contenteditable="true" spellcheck="false" role="textbox" aria-label="Estado de nueva prueba del ajuste de audio" data-save="audio-retest" data-placeholder="[completar]">[completar]</span></div>
+            <p class="edit-hint">Hacé clic en los campos para escribir el estado real antes de grabar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 4 · Hallazgo 1.</b> Volumen excesivo del efecto de explosión.</p>
+      <p>«Durante la ruta de Orkenhaimer, tanto P1 como P2 señalaron que el sonido de la bomba estaba demasiado fuerte respecto al resto de la experiencia, lo que distraía de la lectura del diálogo justo en el momento de impacto. <b>Ajuste:</b> reducimos el nivel de volumen del efecto de explosión para que mantenga el énfasis cómico sin resultar molesto. Este ajuste [decir el estado real] y [decir si se volvió a probar].»</p>
+      <p><b>OJO · Honestidad antes de grabar:</b> en el repositorio NO encontramos un cambio de volumen en <code>play sound "audio/explosion.wav"</code> (líneas ~867, 965, 1077, 1140 de <code>script.rpy</code>) y <code>explosion.wav</code> no cambió desde el commit <code>934bf13</code>. Confirmen si el ajuste se aplicó por otra vía (código o audio) o si sigue pendiente, y escriban la verdad en los campos editables. La rúbrica premia que <b>precisen</b> qué se implementó y qué se volvió a probar.</p>
+    </template>
+  </section>
+
+  <!-- 08 · HALLAZGO 2 -->
+  <section class="slide slide--finding slide--flynn" data-title="Hallazgo 2 · Flynn antes y después" data-kicker="Paso 4 · Hallazgo 2 de 2">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="content">
+      <header class="head">
+        <span class="kicker" data-reveal style="--d:0">Paso 4 · Hallazgo 2 de 2 · Pruebas, hallazgos y mejoras</span>
+        <h2 class="title" data-reveal style="--d:1">Flynn: del sprite suelto al elenco unificado</h2>
+      </header>
+      <div class="flynn-grid">
+        <div class="ba-wrap" data-reveal style="--d:2">
+          <div class="ba" style="--pos:50%">
+            <div class="ba-pane ba-before"><img src="assets/art/flynn-antes.png" alt="Flynn antes: sprite de cuerpo entero, con fondo verde, de otro estilo"></div>
+            <div class="ba-pane ba-after"><img src="assets/art/flynn-normal.png" alt="Flynn después: diseño de medio cuerpo, integrado al estilo del elenco"></div>
+            <span class="ba-tag ba-tag--l">Antes</span>
+            <span class="ba-tag ba-tag--r">Después</span>
+            <div class="ba-handle" role="slider" tabindex="0" aria-label="Comparar el Flynn anterior con el nuevo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <span class="ba-knob"><svg class="ico" aria-hidden="true"><use href="#i-lr"/></svg></span>
+            </div>
+          </div>
+          <p class="ba-hint"><svg class="ico" aria-hidden="true"><use href="#i-lr"/></svg> Arrastrá el control para comparar (o usá ← → con el foco en él).</p>
+        </div>
+        <div class="flynn-side">
+          <p class="lead" data-reveal style="--d:3">En las pruebas notamos que el primer sprite de Flynn <strong>rompía la coherencia visual</strong> con Wanda y Oliver y con las escenas ilustradas: desentonaba en los diálogos grupales.</p>
+          <div class="exp-row" data-reveal style="--d:4">
+            <figure class="exp"><img src="assets/art/flynn-normal.png" alt="Nuevo Flynn con expresión normal"><figcaption>Normal</figcaption></figure>
+            <figure class="exp"><img src="assets/art/flynn-enojado.png" alt="Nuevo Flynn con expresión enojada"><figcaption>Enojado</figcaption></figure>
+            <figure class="exp"><img src="assets/art/flynn-cegado.png" alt="Nuevo Flynn con expresión cegado"><figcaption>Cegado</figcaption></figure>
+          </div>
+          <div class="card adjust-card" data-reveal style="--d:5">
+            <span class="tag tag--gold">Ajuste</span>
+            <p>Reemplazar todos los sprites anteriores por un <strong>diseño unificado de medio cuerpo</strong> —normal, enojado y cegado— y ajustar su escala para convivir en tres columnas con Wanda y Oliver.</p>
+          </div>
+          <div class="card status status--wide" data-reveal style="--d:6">
+            <div class="status-row"><span class="status-label">Implementación</span><span class="editable chip chip--ok" contenteditable="true" spellcheck="false" role="textbox" aria-label="Estado de implementación del rediseño de Flynn" data-save="flynn-impl" data-placeholder="[completar]">Implementado en todo el guion</span></div>
+            <div class="status-row"><span class="status-label">¿Se volvió a probar?</span><span class="editable chip" contenteditable="true" spellcheck="false" role="textbox" aria-label="Estado de nueva prueba del rediseño de Flynn" data-save="flynn-retest" data-placeholder="[completar]">[completar]</span></div>
+            <p class="edit-hint">Hacé clic en los campos para escribir el estado real antes de grabar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 4 · Hallazgo 2.</b> Diseño e integración visual de Flynn (antes y después).</p>
+      <p>«En las pruebas también notamos observaciones sobre el diseño de Flynn: su primer sprite rompía la coherencia visual frente al resto del elenco y frente a las escenas ilustradas, y hacía que el protagonista desentonara en los diálogos grupales. <b>Ajuste:</b> [señalar la comparativa] reemplazamos todos los sprites anteriores por un diseño unificado de medio cuerpo con expresiones coherentes —normal, enojado y cegado— y ajustamos su escala para que encaje junto a Wanda y Oliver en tres columnas. Este cambio <b>sí se implementó por completo</b> en todo el guion y [decir si se volvió a probar].»</p>
+      <p><b>Verificado en el repo:</b> <code>script.rpy</code> usa <code>flynn medio cuerpo.png</code>, <code>angry flynn.png</code> y <code>blind flynn.png</code> (zoom 0.58). El re-test no está documentado: completen el campo con la verdad. Arrastren el control del antes/después durante la explicación.</p>
+    </template>
+  </section>
+
+  <!-- 09 · USO CRÍTICO DE LA IA -->
+  <section class="slide slide--ai" data-title="Uso crítico de la IA" data-kicker="Paso 5 · Uso crítico de la IA">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="content">
+      <header class="head">
+        <span class="kicker" data-reveal style="--d:0">Paso 5 · Uso crítico de la IA</span>
+        <h2 class="title" data-reveal style="--d:1">La IA acelera; el criterio del equipo decide</h2>
+      </header>
+      <ol class="ai-flow">
+        <li class="ai-step" data-reveal style="--d:2">
+          <span class="ai-n">1</span>
+          <h3>Objetivo</h3>
+          <p>Agilizar borradores de diálogo, recursos visuales e integración de escenas en Ren'Py.</p>
+        </li>
+        <li class="ai-step" data-reveal style="--d:3">
+          <span class="ai-n">2</span>
+          <h3>Propuesta de la IA</h3>
+          <p>Sprites de cuerpo completo y encuadres con <code>fit "cover"</code> para imágenes 4:3, más diálogos iniciales.</p>
+        </li>
+        <li class="ai-step ai-step--probe" data-reveal style="--d:4">
+          <span class="ai-n">3</span>
+          <h3>Revisión en el prototipo</h3>
+          <p>Al probarlo en Ren'Py: recortaba cabezas, un sprite tapaba a los demás y los diálogos sonaban planos.</p>
+        </li>
+        <li class="ai-step ai-step--final" data-reveal style="--d:5">
+          <span class="ai-n">4</span>
+          <h3>Decisión del equipo</h3>
+          <p>Aceptar la estructura base; descartar cuerpo completo y encuadres; pasar a medio cuerpo en 3 posiciones, fondos desenfocados para 4:3 y reescribir los diálogos.</p>
+        </li>
+      </ol>
+      <div class="ai-evidence">
+        <article class="ev-card ev-card--drop" data-reveal style="--d:6">
+          <div class="ev-media"><img src="assets/art/wanda-cuerpo-completo.png" alt="Propuesta descartada: sprite de Wanda de cuerpo completo"></div>
+          <div class="ev-body">
+            <span class="tag tag--red"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg> Descartado</span>
+            <p>Cuerpo completo: desproporcionado y tapaba el espacio de los demás personajes.</p>
+          </div>
+        </article>
+        <article class="ev-card ev-card--keep" data-reveal style="--d:7">
+          <div class="ev-media"><img src="assets/art/wanda-medio-cuerpo.png" alt="Versión adoptada: sprite de Wanda de medio cuerpo"></div>
+          <div class="ev-body">
+            <span class="tag tag--green"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Adoptado</span>
+            <p>Medio cuerpo en posición fija: legible y coherente junto al resto del elenco.</p>
+          </div>
+        </article>
+        <article class="ev-card ev-card--privacy" data-reveal style="--d:8">
+          <div class="ev-media ev-lock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></div>
+          <div class="ev-body">
+            <span class="tag tag--gold">Privacidad</span>
+            <p>Nunca ingresamos nombres reales ni datos identificables de P1 y P2 a la IA: toda la retroalimentación se manejó de forma anónima.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 5 · Uso crítico de la IA (≈1½ min).</b></p>
+      <p>«Usamos herramientas de IA como apoyo para agilizar borradores de diálogo, generación de recursos visuales e integración de código en Ren'Py, siempre con revisión crítica. Un caso concreto: al integrar escenas y sprites, recurrimos a la IA para generar recursos e incorporar líneas en escenas como la pelea de la taberna y el encuentro con Wanda. Al contrastar lo propuesto dentro del prototipo detectamos problemas: algunos encuadres propuestos (escalar una imagen 4:3 con <code>fit "cover"</code>) recortaban las cabezas, y sprites de cuerpo completo como el primer diseño de Wanda se veían desproporcionados y tapaban el espacio de los demás; varios diálogos iniciales eran planos o repetitivos frente al humor satírico.»</p>
+      <p>«<b>Decisión:</b> aceptamos la estructura base, descartamos encuadres recortados y sprites de cuerpo completo, pasamos a sprites de medio cuerpo en tres posiciones fijas, agregamos fondos desenfocados para imágenes 4:3 y modificamos los diálogos para respetar la personalidad de Flynn, Oliver, Wanda y Orkenhaimer.»</p>
+      <p><b>Privacidad:</b> nunca ingresamos nombres reales ni datos identificables de las personas que probaron el prototipo; toda la retroalimentación se manejó de forma anónima.</p>
+    </template>
+  </section>
+
+  <!-- 10 · APRENDIZAJE COMPARTIDO -->
+  <section class="slide slide--shared" data-title="Aprendizaje compartido" data-kicker="Paso 6 · Aprendizaje compartido del equipo">
+    <div class="bg bg--ken"><img src="assets/art/bg-taberna.jpg" alt="" aria-hidden="true"></div>
+    <div class="veil veil--shared"></div>
+    <div class="content shared">
+      <header class="head">
+        <span class="kicker" data-reveal style="--d:0">Paso 6 · Aprendizaje compartido del equipo</span>
+      </header>
+      <blockquote class="shared-quote" data-reveal style="--d:1">
+        Lo que <em>“ya se entiende”</em> en el papel solo se confirma cuando alguien más intenta jugar.
+      </blockquote>
+      <p class="shared-body" data-reveal style="--d:2">Probar el prototipo con personas externas y verlo correr de verdad en Ren'Py nos mostró lo que el documento de diseño escondía: un volumen desbalanceado, un personaje que desentonaba, un diálogo largo sin foco visual. Aprendimos a <strong>diseñar hacia lo que el lector necesita entender en pantalla</strong> y a iterar con evidencia en lugar de asumir.</p>
+      <ul class="chips" data-reveal style="--d:3">
+        <li>Diseñar para quien lee por primera vez</li>
+        <li>Iterar con evidencia, no con suposiciones</li>
+        <li>Probar antes de dar por cerrado</li>
+      </ul>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 6.1 · Aprendizaje compartido (lo dice un integrante como puente).</b></p>
+      <p>«Como equipo, una experiencia concreta que cambió nuestra forma de trabajar fue <b>probar el prototipo con personas externas y ver el juego ejecutándose realmente en Ren'Py</b>. Nos dimos cuenta de que muchas cosas que parecían claras en el documento de diseño —como un volumen mal balanceado, un personaje que desentonaba o un diálogo largo sin foco visual— solo se hacen evidentes cuando alguien más intenta leer e interactuar con el producto. Aprendimos a diseñar pensando siempre en lo que el lector necesita entender en pantalla, y a iterar con evidencia en lugar de asumir que “ya se entiende”.»</p>
+    </template>
+  </section>
+
+  <!-- 11 · APRENDIZAJES INDIVIDUALES -->
+  <section class="slide slide--team" data-title="Aprendizajes individuales" data-kicker="Paso 6 · Aprendizajes y aplicación futura">
+    <div class="bg-glow" aria-hidden="true"></div>
+    <div class="content">
+      <header class="head head--tight">
+        <span class="kicker" data-reveal style="--d:0">Paso 6 · Aprendizajes y aplicación futura</span>
+        <h2 class="title" data-reveal style="--d:1">Lo que cada uno se lleva</h2>
+      </header>
+      <div class="team-grid">
+        <article class="card team-card" data-reveal style="--d:2">
+          <header class="team-head">
+            <span class="team-letter">A</span>
+            <span class="editable team-name" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nombre del integrante de la tarjeta A" data-save="team-A" data-placeholder="Nombre">Miguel Angel Castillo</span>
+            <span class="team-focus">Claridad de interfaces y software</span>
+          </header>
+          <div class="team-row"><span class="team-label">Me llevo</span><p>Revisar mis proyectos como si los abriera por primera vez, cuidando cada mensaje y etiqueta.</p></div>
+          <div class="team-row"><span class="team-label team-label--apply">Lo aplico en</span><p>Mensajes de error, confirmaciones y etiquetas de botones en <strong>aplicaciones web y formularios</strong>.</p></div>
+        </article>
+        <article class="card team-card" data-reveal style="--d:3">
+          <header class="team-head">
+            <span class="team-letter">B</span>
+            <span class="editable team-name" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nombre del integrante de la tarjeta B" data-save="team-B" data-placeholder="Nombre">Daniel Andrade Reyes</span>
+            <span class="team-focus">Uso crítico de la IA y comunicación</span>
+          </header>
+          <div class="team-row"><span class="team-label">Me llevo</span><p>Contrastar y editar toda salida de IA en lugar de usarla tal cual.</p></div>
+          <div class="team-row"><span class="team-label team-label--apply">Lo aplico en</span><p><strong>Documentación técnica, guiones de capacitación o soporte al cliente</strong>, validando que el mensaje sea preciso y útil.</p></div>
+        </article>
+      </div>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Paso 6.2 · Aprendizajes individuales (≈2 min).</b> Cada integrante habla en primera persona con sus propias palabras: primero la tarjeta de Miguel (A) y luego la de Daniel (B).</p>
+      <p><b>Fórmula recomendada:</b> (1) qué noté en el curso o en las pruebas → (2) qué hábito incorporo a mi vida académica o personal → (3) en qué tarea profesional concreta lo aplicaría.</p>
+      <p><b>Tarjetas:</b> A · Miguel Angel Castillo — claridad de interfaces y desarrollo de software (Pasos 1–3) · B · Daniel Andrade Reyes — uso crítico de la IA y comunicación en equipo (Pasos 4–6). Los textos son borradores adaptables que cada uno puede decir con sus propias palabras.</p>
+    </template>
+  </section>
+
+  <!-- 12 · CIERRE -->
+  <section class="slide slide--end" data-title="Cierre" data-kicker="Gracias · ¿Preguntas?">
+    <div class="bg bg--ken"><img src="assets/art/bg-castillo-ext.jpg" alt="" aria-hidden="true"></div>
+    <div class="veil veil--end"></div>
+    <div class="content end">
+      <span class="cover-tag" data-reveal style="--d:0"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg> Eso es todo por nuestra parte</span>
+      <h2 class="end-title" data-reveal style="--d:1">Gracias.<br><em>¿Preguntas?</em></h2>
+      <p class="end-sub" data-reveal style="--d:2">Manual para <em>(No)</em> Asaltar Fortalezas</p>
+      <div class="cover-people end-people" data-reveal style="--d:3">
+        <span class="names">
+          <span class="editable name" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nombre del integrante 1" data-save="name-1" data-placeholder="Nombre 1">Miguel Angel Castillo</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span class="editable name" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nombre del integrante 2" data-save="name-2" data-placeholder="Nombre 2">Daniel Andrade Reyes</span>
+        </span>
+      </div>
+      <p class="end-quote" data-reveal style="--d:4">«Que tu próxima decisión no te desintegre.»</p>
+    </div>
+    <template class="notes-tpl">
+      <p><b>Cierre.</b> Agradezcan y abran las preguntas. Recuerden que cada integrante debe haberse identificado, explicado una parte sustantiva y compartido su reflexión individual.</p>
+      <p><b>Checklist antes de subir el video:</b> (1) anonimización: en el audio y en las diapositivas solo P1 y P2, nunca nombres reales; (2) estados reales del Paso 4 escritos en los campos editables; (3) enlace del video con acceso habilitado para la docente; (4) PDF de las diapositivas: <b>Ctrl+P → Guardar como PDF</b>, orientación horizontal, márgenes «Ninguno» y «Gráficos de fondo» activado.</p>
+    </template>
+  </section>
+
+</main>
+
+<footer class="bottombar" id="bottombar">
+  <div class="hint" id="hint">← → navegar · N notas · O índice · F pantalla completa · clic en capturas para ampliar</div>
+  <div class="pager">
+    <button type="button" class="nav-btn" id="btn-prev" aria-label="Diapositiva anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <span class="counter" id="counter"><b>01</b> / 12</span>
+    <button type="button" class="nav-btn" id="btn-next" aria-label="Diapositiva siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+</footer>
+
+<!-- ÍNDICE -->
+<div id="overview" class="overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+  <div class="overlay-inner">
+    <div class="overlay-head">
+      <div><span class="kicker">Recorrido de la presentación</span><h3>12 diapositivas</h3></div>
+      <button type="button" class="icon-btn" id="overview-close" aria-label="Cerrar índice"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="overview-grid" class="overview-grid"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Captura ampliada">
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar captura ampliada"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <figure class="lightbox-inner">
+    <img id="lightbox-img" alt="">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+</div>
+
+<!-- NOTAS DEL ORADOR -->
+<aside id="notes" class="notes" aria-hidden="true" aria-label="Notas del orador">
+  <div class="notes-head">
+    <span class="notes-title"><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg> Notas del orador · <b id="notes-slide"></b></span>
+    <button type="button" class="icon-btn" id="notes-close" aria-label="Cerrar notas"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div id="notes-body" class="notes-body"></div>
+</aside>
+
+<script src="app.js" defer></script>
+</body>
+</html>
